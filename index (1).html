@@ -1,0 +1,155 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>MERRY NIGHT — 크리스마스 밤의 편지</title>
+<style>
+:root{--navy:#101a30;--forest:#18392f;--gold:#d9bc83;--ivory:#f7f1e5;--cran:#8f3443}
+*{box-sizing:border-box}html,body{margin:0;width:100%;min-height:100%;font-family:"Noto Serif KR","Batang","Georgia",serif;color:var(--ivory);background:var(--navy)}
+body{overflow-x:hidden}.scene{position:relative;min-height:100svh;overflow:hidden;isolation:isolate;background:radial-gradient(ellipse at 50% 43%,#33455f 0,#1b2944 36%,#101a30 75%)}
+.scene:before{content:"";position:absolute;inset:0;background:radial-gradient(ellipse at 50% 70%,#e3c77b1c,transparent 40%),linear-gradient(180deg,#101a3022 0%,transparent 60%,#0b1429 100%);z-index:-2}
+.aurora{position:absolute;top:-15%;left:5%;width:90%;height:48%;background:radial-gradient(ellipse,#789e9d28,transparent 65%);filter:blur(35px);animation:aurora 12s ease-in-out infinite alternate}
+@keyframes aurora{to{transform:translate(3%,5%) scale(1.08);opacity:.65}}
+.stars{position:absolute;inset:0;background-image:radial-gradient(#fff 1px,transparent 1.5px),radial-gradient(#e5c986 1px,transparent 1.5px);background-size:127px 127px,211px 211px;background-position:10px 20px,70px 88px;opacity:.42;animation:starshine 5s ease-in-out infinite alternate}
+@keyframes starshine{to{opacity:.22}}
+.snow{position:absolute;inset:0;overflow:hidden;pointer-events:none}.flake{position:absolute;top:-12px;border-radius:50%;background:#fff;animation: snowfall linear infinite;will-change:transform;box-shadow:0 0 5px #eaf3ff80}
+@keyframes snowfall{0%{transform:translate3d(0,-3vh,0) rotate(0)}100%{transform:translate3d(var(--wind),108vh,0) rotate(160deg)}}
+.forest{position:absolute;bottom:0;width:100%;height:42%;pointer-events:none}
+.tree{position:absolute;bottom:0;width:0;height:0;border-left:var(--w) solid transparent;border-right:var(--w) solid transparent;border-bottom:var(--h) solid #0c241f;filter:drop-shadow(0 8px 8px #08132355)}
+.tree:after{content:"";position:absolute;top:calc(var(--h)*.65);left:calc(var(--w)*-.75);width:calc(var(--w)*1.5);height:3px;background:#d5bd7d;opacity:var(--light);box-shadow:0 0 8px #e4c879;animation:lamp 3s ease-in-out infinite alternate}
+@keyframes lamp{to{opacity:.3}}
+.tree:nth-child(odd){border-bottom-color:#142f29}.tree:nth-child(even){border-bottom-color:#102822}
+.snowground{position:absolute;bottom:-3vh;left:-5%;width:110%;height:20%;border-radius:50% 50% 0 0;background:linear-gradient(180,#e5e8e6,#aab8c2);box-shadow:0 -15px 40px #d7e4e515}
+.content{position:relative;z-index:4;min-height:100svh;display:flex;flex-direction:column;align-items:center;text-align:center;padding:7vh 18px 6vh}
+.brand{font:500 11px/1.5 system-ui,sans-serif;letter-spacing:.34em;color:#e3c987;text-transform:uppercase}
+h1{font-size:clamp(25px,4vw,44px);font-weight:500;letter-spacing:.04em;margin:18px 0 9px;text-shadow:0 5px 24px #09111f}
+.subtitle{font-size:14px;color:#c6d0d6;margin:0;letter-spacing:.04em}
+.envelopeStage{margin:auto;display:flex;align-items:center;justify-content:center;width:min(520px,90vw);height:min(410px,47vh);min-height:290px;perspective:1200px}
+.envelope{width:min(390px,83vw);aspect-ratio:1.5;position:relative;cursor:pointer;filter:drop-shadow(0 22px 32px #050d1a75);transform:translateY(8px);transition:transform .35s}
+.envelope:hover{transform:translateY(0)}
+.paper{position:absolute;left:8%;width:84%;bottom:5%;height:88%;background:linear-gradient(145deg,#fffaf0,#f1e6d3);border-radius:3px;color:#2b3e35;padding:22px 20px;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;transform:translateY(0);transition:transform 1.1s cubic-bezier(.16,.7,.2,1);z-index:1;box-shadow:0 4px 22px #0c18222a}
+.paper .ornament{color:#aa8850;font:11px system-ui;letter-spacing:.22em}
+.paper h2{font-size:clamp(18px,3vw,27px);font-weight:500;margin:13px 0;color:#1c4939}
+.paper .message{white-space:pre-wrap;line-height:1.8;font-size:clamp(12px,1.5vw,15px);max-height:62%;overflow:auto;color:#59645a}
+.paper .signature{font-size:12px;color:#96734a;margin-top:12px}
+.back{position:absolute;inset:0;background:linear-gradient(145deg,#23483a,#15352c);border:1px solid #c8a66e66;border-radius:5px}
+.envelopeFront{position:absolute;inset:0;z-index:3}
+.envelopeFront:before{content:"";position:absolute;inset:0;background:linear-gradient(130deg,#244a3a,#16382d);clip-path:polygon(0 0,50% 56%,100% 0,100% 100%,0 100%);border-radius:4px}
+.envelopeFront:after{content:"";position:absolute;inset:0;background:linear-gradient(135deg,#2b5643,#1a3b30);clip-path:polygon(0 100%,50% 53%,100% 100%);border-radius:4px}
+.flap{position:absolute;top:0;left:0;width:100%;height:60%;background:linear-gradient(145deg,#37634c,#244a3b);clip-path:polygon(0 0,100% 0,50% 100%);transform-origin:top;transition:transform .9s ease;z-index:5;filter:drop-shadow(0 4px 4px #081d17)}
+.seal{position:absolute;top:52%;left:50%;transform:translate(-50%,-50%);width:64px;height:64px;border-radius:50%;z-index:6;background:radial-gradient(circle at 32% 25%,#b96461,#8f3443 70%);border:1px solid #d7b16f;box-shadow:0 0 0 4px #d9bc8330,0 6px 18px #07141b60;display:grid;place-items:center;color:#e8c984;font-size:23px;transition:opacity .45s,transform .45s}
+.envelope.open .flap{transform:rotateX(180deg);z-index:0}
+.envelope.open .paper{transform:translateY(-70%);z-index:6}
+.envelope.open .seal{opacity:0;transform:translate(-50%,-50%) scale(.5)}
+.envelope.open{cursor:default}
+.openHint{font:11px system-ui,sans-serif;letter-spacing:.22em;color:#e5d3a3;margin-top:-8px;opacity:.85}
+.actions{display:flex;gap:12px;align-items:center;justify-content:center;flex-wrap:wrap;margin:15px 0 0}
+button{cursor:pointer;border:1px solid #d9bc8370;background:#d9bc83;color:#162b24;border-radius:999px;padding:13px 25px;font:600 12px system-ui,sans-serif;letter-spacing:.07em;transition:transform .25s,background .25s,box-shadow .25s}
+button:hover{transform:translateY(-2px);background:#e9d19c;box-shadow:0 6px 22px #d9bc8325}
+button.secondary{background:transparent;color:#e9dfc9;border-color:#e9dfc96b}
+button.secondary:hover{background:#ffffff12}
+.formPanel{position:fixed;inset:0;z-index:20;display:flex;align-items:center;justify-content:center;padding:18px;background:#081323bd;backdrop-filter:blur(12px);opacity:0;visibility:hidden;transition:opacity .3s,visibility .3s}
+.formPanel.show{opacity:1;visibility:visible}
+.formBox{width:min(480px,100%);border:1px solid #d9bc8345;background:linear-gradient(145deg,#f8f2e5,#e9dfce);color:#23392e;border-radius:18px;padding:25px;box-shadow:0 25px 70px #03091480;transform:translateY(15px);transition:transform .3s}
+.formPanel.show .formBox{transform:translateY(0)}
+.formHead{display:flex;justify-content:space-between;align-items:center;margin-bottom:4px}
+.formHead h2{font-size:23px;font-weight:500;margin:0;color:#1b4335}
+.close{border:0;background:transparent;color:#46594c;font-size:24px;padding:0 8px}
+.formBox label{display:block;font:12px system-ui,sans-serif;color:#647166;margin:14px 0 6px}
+.formBox input,.formBox textarea{width:100%;border:1px solid #cfc8b8;background:#fffdf8;border-radius:8px;padding:11px 12px;font:14px system-ui,sans-serif;color:#293c31;outline:none}
+.formBox input:focus,.formBox textarea:focus{border-color:#668b70;box-shadow:0 0 0 3px #688c7020}
+.formBox textarea{min-height:140px;resize:vertical;line-height:1.7}
+.formActions{display:flex;gap:8px;margin-top:18px}
+.formActions button{flex:1}
+.footer{position:relative;z-index:4;font:10px system-ui,sans-serif;letter-spacing:.2em;color:#94a5ac;text-align:center;padding:0 12px 22px}
+@media(max-width:600px){.content{padding-top:5vh}.envelopeStage{height:35vh;min-height:250px}.paper{padding:14px}.paper .message{font-size:12px;line-height:1.6}.seal{width:52px;height:52px}.subtitle{font-size:12px}.actions{margin-top:12px}button{padding:12px 19px}}
+@media(prefers-reduced-motion:reduce){*,*:before,*:after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}}
+</style>
+</head>
+<body>
+<div class="scene">
+<div class="aurora"></div><div class="stars"></div><div class="snow" id="snow"></div>
+<div class="forest" id="forest"></div><div class="snowground"></div>
+<div class="content">
+<div class="brand">MERRY NIGHT · CHRISTMAS LETTER</div>
+<h1>눈 내리는 밤, 마음을 전해요.</h1>
+<p class="subtitle">작은 편지에 따뜻한 마음을 담아</p>
+<div class="envelopeStage">
+<div class="envelope" id="envelope" role="button" tabindex="0" aria-label="크리스마스 편지 열기">
+<div class="back"></div>
+<div class="paper" id="paper">
+<div class="ornament">✦ &nbsp; MERRY CHRISTMAS &nbsp; ✦</div>
+<h2 id="toText">소중한 사람에게</h2>
+<div class="message" id="msgText">차가운 겨울밤이지만
+너의 하루는 따뜻한 기억으로 가득했으면 좋겠어.
+
+작은 행복들이 모여 반짝이는 크리스마스가 되고,
+다가오는 날들도 지금처럼 포근하길 바라.
+
+올해도 정말 수고 많았어.</div>
+<div class="signature" id="fromText">따뜻한 마음을 담아 ♡</div>
+</div>
+<div class="envelopeFront"></div><div class="flap"></div><div class="seal">✦</div>
+</div></div>
+<div class="openHint" id="hint">봉투를 눌러 편지를 열어보세요</div>
+<div class="actions"><button id="openBtn">편지 열어보기</button><button class="secondary" id="editBtn">편지 작성하기</button><button class="secondary" id="resetBtn">다시 만들기</button></div>
+</div>
+<div class="footer">A QUIET CHRISTMAS NIGHT · MADE WITH WARMTH</div>
+</div>
+<div class="formPanel" id="formPanel" aria-hidden="true">
+<div class="formBox">
+<div class="formHead"><h2>마음을 담은 편지</h2><button class="close" id="closeForm" aria-label="닫기">×</button></div>
+<label for="recipient">받는 사람</label><input id="recipient" placeholder="이름을 입력해줘" maxlength="35">
+<label for="sender">보내는 사람</label><input id="sender" placeholder="너의 이름" maxlength="35">
+<label for="message">편지 메시지</label><textarea id="message" maxlength="600">차가운 겨울밤이지만
+너의 하루는 따뜻한 기억으로 가득했으면 좋겠어.
+
+작은 행복들이 모여 반짝이는 크리스마스가 되고,
+다가오는 날들도 지금처럼 포근하길 바라.
+
+올해도 정말 수고 많았어.</textarea>
+<div class="formActions"><button id="applyBtn">편지 완성하기</button><button class="secondary" id="cancelBtn">취소</button></div>
+</div></div>
+<script>
+const snowLayer=document.getElementById('snow');
+const count=Math.min(130,Math.floor(window.innerWidth/7));
+for(let i=0;i<count;i++){
+ const s=document.createElement('i');s.className='flake';
+ const depth=Math.random();const size=1.3+depth*4.6;
+ s.style.width=size+'px';s.style.height=size+'px';s.style.left=Math.random()*100+'%';
+ s.style.opacity=(.22+depth*.68).toString();s.style.filter=depth>.75?'blur(.4px)':'none';
+ s.style.animationDuration=(8+depth*16)+'s';s.style.animationDelay=(-Math.random()*22)+'s';
+ s.style.setProperty('--wind',(Math.random()*150-75)+'px');snowLayer.appendChild(s);
+}
+const forest=document.getElementById('forest');
+const treeSpecs=[[-2,40,30], [5,56,43],[12,42,31],[20,62,48],[29,36,27],[37,53,39],[47,39,30],[57,56,43],[66,39,29],[75,60,47],[84,44,33],[93,56,43],[101,42,32]];
+treeSpecs.forEach(([x,w,h],i)=>{const t=document.createElement('div');t.className='tree';t.style.left=x+'%';t.style.setProperty('--w',w+'px');t.style.setProperty('--h',(h*2.8)+'px');t.style.setProperty('--light',(.5+Math.random()*.45).toFixed(2));t.style.opacity=(.52+Math.random()*.35).toFixed(2);forest.appendChild(t)});
+const envelope=document.getElementById('envelope'), hint=document.getElementById('hint'), openBtn=document.getElementById('openBtn');
+function toggleLetter(){envelope.classList.toggle('open');const opened=envelope.classList.contains('open');hint.textContent=opened?'편지가 열렸어요':'봉투를 눌러 편지를 열어보세요';openBtn.textContent=opened?'편지 닫기':'편지 열어보기'}
+envelope.addEventListener('click',toggleLetter);envelope.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();toggleLetter()}});
+openBtn.addEventListener('click',toggleLetter);
+const panel=document.getElementById('formPanel');
+function showPanel(){panel.classList.add('show');panel.setAttribute('aria-hidden','false')}
+function hidePanel(){panel.classList.remove('show');panel.setAttribute('aria-hidden','true')}
+document.getElementById('editBtn').addEventListener('click',showPanel);document.getElementById('closeForm').addEventListener('click',hidePanel);document.getElementById('cancelBtn').addEventListener('click',hidePanel);
+document.getElementById('applyBtn').addEventListener('click',()=>{
+ const recipient=document.getElementById('recipient').value.trim()||'소중한 사람에게';
+ const sender=document.getElementById('sender').value.trim()||'따뜻한 마음을 담아';
+ const message=document.getElementById('message').value.trim()||'메리 크리스마스! 따뜻하고 행복한 겨울 보내길 바라.';
+ document.getElementById('toText').textContent=recipient;
+ document.getElementById('msgText').textContent=message;
+ document.getElementById('fromText').textContent='— '+sender+' ♡';
+ envelope.classList.remove('open');openBtn.textContent='편지 열어보기';hint.textContent='봉투를 눌러 편지를 열어보세요';
+ hidePanel();
+});
+document.getElementById('resetBtn').addEventListener('click',()=>{
+ document.getElementById('recipient').value='';document.getElementById('sender').value='';
+ document.getElementById('message').value='차가운 겨울밤이지만\n너의 하루는 따뜻한 기억으로 가득했으면 좋겠어.\n\n작은 행복들이 모여 반짝이는 크리스마스가 되고,\n다가오는 날들도 지금처럼 포근하길 바라.\n\n올해도 정말 수고 많았어.';
+ document.getElementById('toText').textContent='소중한 사람에게';
+ document.getElementById('msgText').textContent=document.getElementById('message').value;
+ document.getElementById('fromText').textContent='따뜻한 마음을 담아 ♡';
+ envelope.classList.remove('open');openBtn.textContent='편지 열어보기';hint.textContent='봉투를 눌러 편지를 열어보세요';hidePanel();
+});
+panel.addEventListener('click',e=>{if(e.target===panel)hidePanel()});
+</script>
+</body></html>
